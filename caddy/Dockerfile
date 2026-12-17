@@ -4,6 +4,11 @@ ENV GOTOOLCHAIN=go1.26.12
 
 RUN xcaddy build \
     --with github.com/caddy-dns/cloudflare \
+    --with github.com/mholt/caddy-l4 \
+    --with github.com/caddyserver/transform-encoder \
+    --with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.7.1 \
+    --with github.com/hslatman/caddy-crowdsec-bouncer/appsec@v0.7.1 \
+    --with github.com/hslatman/caddy-crowdsec-bouncer/layer4@v0.7.1 \
     --replace golang.org/x/net=golang.org/x/net@v0.64.0 \
     --replace github.com/klauspost/compress=github.com/klauspost/compress@v1.20.3 \
     --replace go.opentelemetry.io/otel=go.opentelemetry.io/otel@v1.47.0 \
